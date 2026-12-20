@@ -1,0 +1,158 @@
+Figure,Role,Path_from_submission_root
+1,Editable artwork,Figures/Figure_01.pptx
+1,Input,Data and Code/Results/Validation/ExampleCycles.csv
+1,Input,Data and Code/Diagnostics/Results/mean_example.csv
+1,Plotted data,Figures/Figure_01_Source_Data/Example_Load_History.csv
+1,Plotted data,Figures/Figure_01_Source_Data/Example_Load_Source.json
+1,Plotted data,Figures/Figure_01_Source_Data/Example_Member_Responses.csv
+1,Plotted data,Figures/Figure_01_Source_Data/Example_Rainflow_Histogram.csv
+1,Plotted data,Figures/Figure_01_Source_Data/plot_data.json
+1,Source art,Figures/Figure_01_Source_Data/Tower_and_Joint_Source.pptx
+1,Input,Data and Code/Raw/DLC12(2).mat
+1,Input,Data and Code/Derived/Spectra/SpectrumDescriptors.csv
+1,Input,Data and Code/Derived/Spectra/Independent_CycleBinary_Index.csv
+1,Input,Data and Code/Derived/Spectra/Cycles_Count_Range_float64le.bin
+1,Input,Data and Code/Derived/Spectra/AnalysisRows.csv
+1,Input,Data and Code/Results/Validation/moment_benchmarks.csv
+1,Input,Data and Code/Results/Validation/family_weighting.csv
+1,Input,Data and Code/Results/Validation/leading_conditions.csv
+1,Input,Data and Code/Results/Validation/block_results.csv
+2,Drawing script,Figures/Source/plots.py
+2,Vector renderer,Figures/Source/artwork.py
+2,Input,Data and Code/Derived/Spectra/AnalysisRows.csv
+3,Drawing script,Figures/Source/plots.py
+3,Vector renderer,Figures/Source/artwork.py
+3,Input,Data and Code/Derived/Spectra/SpectrumDescriptors.csv
+4,Drawing script,Figures/Source/plots.py
+4,Vector renderer,Figures/Source/artwork.py
+4,Input,Data and Code/Results/SpectrumDetails/ModelMetrics.csv
+4,Input,Data and Code/Results/SpectrumDetails/PairedEffects_Summary.csv
+5,Drawing script,Figures/Source/plots.py
+5,Vector renderer,Figures/Source/artwork.py
+5,Input,Data and Code/Results/Spectrum/ModelMetrics.csv
+5,Input,Data and Code/Results/Spectrum/PairedEffects_Summary.csv
+5,Input,Data and Code/Results/Spectrum/AllFitMetadata.csv
+6,Drawing script,Figures/Source/plots.py
+6,Vector renderer,Figures/Source/artwork.py
+6,Input,Data and Code/Results/Mechanical/Figure_H1_Strong_References_Data.csv
+6,Input,Data and Code/Results/Validation/fifth_rate_levels.csv
+6,Input,Data and Code/Results/Mechanical/Paired_Effects_All_Strata.csv
+6,Input,Data and Code/Results/CycleContributions/Contrasts.csv
+7,Drawing script,Figures/Source/plots.py
+7,Vector renderer,Figures/Source/artwork.py
+7,Input,Data and Code/Results/SpectrumDetails/WithinConditionCenteredRows.csv
+7,Input,Data and Code/Results/SpectrumDetails/WithinConditionPartialAssociation.csv
+7,Input,Data and Code/Results/SpectrumDetails/LogMomentVarianceDecomposition.csv
+8,Editable artwork,Figures/Figure_08.pptx
+8,Plotted data,Figures/Figure_08_Source_Data/Simulations_by_load_case.csv
+8,Allocation design,Data and Code/Derived/AllocationReference/CommonAnchor/OuterAssignments.csv
+8,Allocation design,Data and Code/Derived/AllocationReference/CommonAnchor/PurchasedCaseSchedules.csv
+9,Drawing script,Figures/Source/plots.py
+9,Vector renderer,Figures/Source/artwork.py
+9,Input,Data and Code/Results/AllocationReference/CommonAnchor/Summary/PairedEffects_AllRepetitions.csv
+9,Input,Data and Code/Results/AllocationReference/CommonAnchor/Summary/PrimaryIndependentGP_Summary.csv
+10,Drawing script,Figures/Source/plots.py
+10,Vector renderer,Figures/Source/artwork.py
+10,Input,Data and Code/Results/Allocation/Paired_Summary.csv
+11,Drawing script,Figures/Source/plots.py
+11,Vector renderer,Figures/Source/artwork.py
+11,Input,Data and Code/Results/AllocationReference/CommonAnchor/Summary/PairedEffects_AllRepetitions.csv
+12,Drawing script,Figures/Source/plots.py
+12,Vector renderer,Figures/Source/artwork.py
+12,Input,Data and Code/Results/RepresentationDetails/OriginalAllocation/Primary_ConditionBootstrap.csv
+12,Input,Data and Code/Results/RepresentationDetails/CommonAnchorAllocation/Primary_ConditionBootstrap.csv
+13,Drawing script,Figures/Source/plots.py
+13,Vector renderer,Figures/Source/artwork.py
+13,Input,Data and Code/Derived/Spectra/AnalysisRows.csv
+13,Input,Data and Code/Results/RepresentationDetails/RankStructure/CaseRankStructure.csv
+13,Input,Data and Code/Results/RepresentationDetails/RankStructure/TrueTopKSetFrequency.csv
+14,Drawing script,Figures/Source/plots.py
+14,Vector renderer,Figures/Source/artwork.py
+14,Input,Data and Code/Results/Shape/EndpointMetrics.csv
+14,Input,Data and Code/Results/Shape/ConditionBootstrap.csv
+15,Drawing script,Figures/Source/plots.py
+15,Vector renderer,Figures/Source/artwork.py
+15,Input,Data and Code/Results/External/Paired_Effects_All.csv
+16,Editable artwork,Figures/Figure_16.pptx
+16,Plotted data,Figures/Figure_16_Source_Data/Analytical_cycles.csv
+16,Plotted data,Figures/Figure_16_Source_Data/Bending_channels.csv
+16,Input,Data and Code/Results/Shape/Predictions.csv
+S1,Drawing script,Figures/Source/plots.py
+S1,Vector renderer,Figures/Source/artwork.py
+S1,Input,Data and Code/Results/AllocationReference/CommonAnchor/Summary/ConditionPairedEffects.csv
+S2,Drawing script,Figures/Source/plots.py
+S2,Vector renderer,Figures/Source/artwork.py
+S2,Input,Data and Code/Results/SpectrumDetails/ModelMetrics.csv
+S2,Input,Data and Code/Results/SpectrumDetails/PairedEffects_Summary.csv
+S3,Drawing script,Figures/Source/plots.py
+S3,Vector renderer,Figures/Source/artwork.py
+S3,Input,Data and Code/Results/AllocationReference/Original/Summary/PairedEffects_AllRepetitions.csv
+S3,Input,Data and Code/Results/AllocationReference/CommonAnchor/Summary/PairedEffects_AllRepetitions.csv
+S4,Drawing script,Figures/Source/plots.py
+S4,Vector renderer,Figures/Source/artwork.py
+S4,Input,Data and Code/Results/RepresentationDetails/OriginalAllocation/DLCContributionSummary.csv
+S4,Input,Data and Code/Results/RepresentationDetails/CommonAnchorAllocation/DLCContributionSummary.csv
+S5,Drawing script,Figures/Source/plots.py
+S5,Vector renderer,Figures/Source/artwork.py
+S5,Input,Data and Code/Results/RepresentationDetails/OriginalAllocation/PairedContrasts.csv
+S5,Input,Data and Code/Results/RepresentationDetails/CommonAnchorAllocation/PairedContrasts.csv
+S6,Drawing script,Figures/Source/plots.py
+S6,Vector renderer,Figures/Source/artwork.py
+S6,Input,Data and Code/Results/RepresentationDetails/EnvironmentalRepresentations/EndpointMetrics.csv
+S6,Input,Data and Code/Results/RepresentationDetails/ConstantRanking/Summary.csv
+S7,Drawing script,Figures/Source/plots.py
+S7,Vector renderer,Figures/Source/artwork.py
+S7,Input,Data and Code/Results/SpectrumDetails/TailConcentration/HistoryTailConcentration.csv
+S7,Input,Data and Code/Results/SpectrumDetails/TailConcentration/CumulativeCurveSummary.csv
+S8,Drawing script,Figures/Source/plots.py
+S8,Vector renderer,Figures/Source/artwork.py
+S8,Input,Data and Code/Results/AnchorInformation/FiniteArchiveVariance_Summary.csv
+S8,Input,Data and Code/Results/AnchorInformation/TrainingAnchorInformation_Summary.csv
+S8,Input,Data and Code/Results/AnchorInformation/TestGroupContributions_Summary.csv
+S9,Drawing script,Figures/Source/plots.py
+S9,Vector renderer,Figures/Source/artwork.py
+S9,Input,Data and Code/Results/Allocation/Paired_Summary.csv
+S10,Drawing script,Figures/Source/plots.py
+S10,Vector renderer,Figures/Source/artwork.py
+S10,Input,Data and Code/Results/External/OptimizerSensitivity/External_Optimizer_Sensitivity_All_Data.csv
+S10,Input,Data and Code/Results/External/OptimizerSensitivity/External_Optimizer_Sensitivity_Primary_Data.csv
+S10,Input,Data and Code/Results/External/OptimizerSensitivity/External_Optimizer_Sensitivity_SignChange_Data.csv
+S11,Drawing script,Figures/Source/plots.py
+S11,Vector renderer,Figures/Source/artwork.py
+S11,Input,Data and Code/Results/CycleContributions/Errors.csv
+S11,Input,Data and Code/Results/CycleContributions/WithheldSpeeds.csv
+S12,Drawing script,Figures/Source/plots.py
+S12,Vector renderer,Figures/Source/artwork.py
+S12,Input,Data and Code/Results/CycleContributions/ShareCoefficients.csv
+S12,Input,Data and Code/Results/CycleContributions/ShareContrasts.csv
+S13,Drawing script,Figures/Source/plots.py
+S13,Vector renderer,Figures/Source/artwork.py
+S13,Input,Data and Code/Results/RangeSensitivity/RangePredictions.csv
+S14,Drawing script,Figures/Source/plots.py
+S14,Vector renderer,Figures/Source/artwork.py
+S14,Input,Data and Code/Results/Validation/condition_components.csv
+S14,Input,Data and Code/Results/Validation/shift_intervals.csv
+S14,Input,Data and Code/Results/Validation/conditional_ranking.csv
+S15,Drawing script,Figures/Source/plots.py
+S15,Vector renderer,Figures/Source/artwork.py
+S15,Input,Data and Code/Results/Validation/moment_contrasts.csv
+S16,Drawing script,Figures/Source/plots.py
+S16,Vector renderer,Figures/Source/artwork.py
+S16,Input,Data and Code/Results/Validation/block_results.csv
+S16,Input,Data and Code/Results/Validation/training_support.csv
+S17,Drawing script,Figures/Source/plots.py
+S17,Vector renderer,Figures/Source/artwork.py
+S17,Input,Data and Code/Results/Validation/moment_benchmarks.csv
+S17,Input,Data and Code/Results/Validation/family_weighting.csv
+S18,Drawing script,Figures/Source/plots.py
+S18,Vector renderer,Figures/Source/artwork.py
+S18,Input,Data and Code/Results/Validation/leading_conditions.csv
+GA,Editable artwork,Graphical_Abstract/Graphical_Abstract.pptx
+GA,Input,Data and Code/Diagnostics/Results/table6_recalculated.csv
+GA,Plotted data,Graphical_Abstract/sources/table6_recalculated.csv
+GA,Plotted data,Graphical_Abstract/sources/plot_data.json
+GA,Source art,Graphical_Abstract/sources/wind_support_original.png
+GA,Input,Data and Code/Results/SpectrumDetails/TailConcentration/TailConcentrationSummary.csv
+GA,Allocation design,Data and Code/Derived/AllocationReference/CommonAnchor/PurchasedCaseSchedules.csv
+GA,Input,Data and Code/Results/Shape/Predictions.csv
+GA,Input,Data and Code/Results/Validation/leading_conditions.csv

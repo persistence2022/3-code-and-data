@@ -1,0 +1,6 @@
+External data
+The two public DAT files in Raw/External are from Deepali Singh (2023), Training and validation datasets for training probabilistic machine learning models on NREL's 10-MW reference wind turbine, 4TU.ResearchData, DOI 10.4121/21939995.v1. The repository supplies them under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/ . Attribution and details of the derived transformations are provided in Code/External/THIRD_PARTY_NOTICES.txt.
+
+Runtime dependencies
+MATLAB and its toolboxes are proprietary MathWorks software and are not distributed here.
+NumPy and SciPy are installed dependencies under BSD-style licenses and their included component notices. pandas is distributed under the BSD 3-Clause license. openpyxl is distributed under the MIT license. ReportLab uses the BSD license. The optional plotting dependency uharfbuzz uses the Apache License 2.0. Dependency source and binary distributions retain their own notices. This package does not redistribute those libraries.

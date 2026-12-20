@@ -1,0 +1,6 @@
+THIRD-PARTY DATA ATTRIBUTION
+Singh, Deepali (2023). Training and validation datasets for training probabilistic machine learning models on NREL's 10-MW reference wind turbine. Version 1. 4TU.ResearchData. https://doi.org/10.4121/21939995.v1
+License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/ . The source title is preserved verbatim for citation. The associated peer-reviewed paper identifies the turbine as the IEA 10 MW reference wind turbine (IEA-10MW-RWT), implemented from https://github.com/IEAWindTask37/IEA-10.0-198-RWT.
+The two test DAT files and README in ../../Raw/External/ are unmodified byte-for-byte copies. Source_Manifest.json records the supplied files and their SHA256 values. Original training DAT files are excluded.
+Changes in this work: records grouped by exact environmental tuples, three tower-base DEL columns transformed to log10, and new condition partitions, purchased-record schedules, surrogate fits and aggregate plots/tables created.
+Associated paper: Singh, D., Dwight, R., and Viré, A. (2024), Wind Energy Science 9,1885-1904, DOI 10.5194/wes-9-1885-2024. Corrigendum published 10 June 2025, DOI 10.5194/wes-9-1885-2024-corrigendum, specifies 1 Hz load downsampling for DEL calculation.

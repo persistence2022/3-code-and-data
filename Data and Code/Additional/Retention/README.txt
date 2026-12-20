@@ -1,0 +1,5 @@
+Selecting cycles for a prescribed damage fraction
+
+Run python retention.py here to regenerate both CSV files. Supply an optional output directory as the first argument to keep separate results. Inputs in Derived/Spectra are Independent_CycleBinary_Index.csv and Cycles_Count_Range_float64le.bin. Each little-endian binary pair contains a cycle count and a moment range in N m. Count weights include half cycles.
+
+CaseID, Target and Station identify a spectrum. My denotes bending and Mz torsion. For each target share (goal), f5 and f3 are the smallest fractions of the count needed to accumulate the requested share of the fifth and third moments. The boundary count is interpolated linearly. fD uses the continuous two-branch damage law with a common stress scale and no cutoff. Suffixes 05, 1, 2, 4, 8 and 16 specify the ratio of maximum effective range to knee range, with 05 denoting 0.5. H5, H3 and HD give the corresponding shares carried by the largest 5% of the count. Values are fractions. The summary contains medians, 90th percentiles, maxima and counts of spectra meeting the target with that 5% allowance.

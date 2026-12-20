@@ -206,3 +206,7 @@ S18. Diagnostics/knee.py uses the rainflow pairs and the signed means of the wor
 S19. Diagnostics/diagnostics.py checks the eight regressions and the training-only choices. Table S47 uses torsion_metrics.csv.
 S20. The same script computes the gain scale, overlap and directional errors. Table S48 uses gain_scale_sensitivity.csv.
 S21. Additional/grouped_means.py uses the grouped folds, archived schedules and 800 new allocation pairs. Table S49 uses grouped_means.csv. See README.txt for all commands.
+
+S22. Additional/Retention/retention_by_spectrum.csv supplies Fig. 17. Table S50 uses retention_summary.csv.
+S23. Additional/Mechanics/paired_torsion.csv supplies Fig. S19. Table S51 uses slope_summary.csv. The files family_scores.csv and paired_weights.csv give the family scores and paired contrasts in Section 4.3.
+S24. Additional/GP/Output contains test groups, training cases, predictions, paired scores, distribution summaries and joint outcomes. Fig. S20 uses gp_pairs.csv. Tables S52 and S53 use gp_summary.csv and joint_scores.csv.

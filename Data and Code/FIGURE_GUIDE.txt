@@ -4,7 +4,7 @@ The file ../Figures/Source/Figure_sources.csv maps each figure to its input tabl
 
 QUANTITATIVE FIGURES
 
-Figures 2 to 7, 9 to 15 and S1 to S18 use plots.py and artwork.py. The scripts draw directly from the study tables in Data and Code. See README.txt in this directory for the statistical analysis. The plotting scripts read the tabulated results without refitting the models.
+Figures 2 to 7, 9 to 15, 17 and S1 to S20 use plots.py and artwork.py. The scripts draw directly from the study tables in Data and Code. See README.txt in this directory for the statistical analysis. The plotting scripts read the tabulated results without refitting the models.
 
 Use 64-bit Python 3.12. From ../Figures/Source run the following commands.
 
@@ -13,7 +13,7 @@ Use 64-bit Python 3.12. From ../Figures/Source run the following commands.
 
 To draw selected figures only, use two digits for main figures, for example
 
-    python -B plots.py 02 05 06 14 S8 S10 S11 S12 S13 S14 S15 S16 S17 S18
+    python -B plots.py 02 05 06 14 17 S8 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20
 
 The default output directory is Figures. To save a separate copy, first set FIGURE_DIR to a different directory. A PowerShell example is
 
@@ -43,3 +43,5 @@ Figure 16 combines the analytical example in Eq. (16) with a shared Gaussian pro
 The separate graphical abstract retains the supplied turbine illustration and the editable chart of the five leading bending channels. The panel on group holdout counts the signs of mean differences in Table 6 for G1 and G2 at 72 and 108 runs, separately for bending and torsion. The circular symbols refer to comparisons, not to statistical significance. The chart divides both sets of geometric means by the largest calculated mean for the same condition. The file Graphical_Abstract/sources/plot_data.json supplies the plotted values.
 
 The external results in Figures 15 and S10 use the 10 MW reference turbine dataset by D. Singh, 4TU.ResearchData, https://doi.org/10.4121/21939995.v1 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The plotted quantities are derived comparisons. See the manuscript and Data and Code/THIRD_PARTY_NOTICES.txt for provenance.
+
+Figure 17 uses the 0.95 target rows of Additional/Retention/retention_by_spectrum.csv. The plotted fractions are count-weighted. Figure S19 uses paired_torsion.csv in Additional/Mechanics. The second ordinate multiplies the centered log ratio by 1,000. Figure S20 uses gp_pairs.csv in Additional/GP/Output. The horizontal coordinate is asinh(delta/0.05) with tick labels in the original WAPE units. The vertical coordinate multiplies the difference in the leader fraction by 47.

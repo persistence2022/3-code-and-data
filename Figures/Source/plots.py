@@ -4,7 +4,7 @@ import string,hashlib,itertools
 PLOTS={}
 WORKS=[]
 def read(file,**kw):
-    p=DATA/(file if file.startswith('Derived/') else 'Results/'+file)
+    p=DATA/(file if file.startswith(('Derived/','Additional/','Diagnostics/')) else 'Results/'+file)
     rel=p.relative_to(DATA).as_posix()
     if rel not in WORKS:WORKS.append(rel)
     return pd.read_csv(p,low_memory=False,float_precision='round_trip',**kw)
@@ -1146,6 +1146,62 @@ def magnitude_at_leader():
         ax.legend([(part,c,m) for part,c,m in zip(pa,pc,pm)],'ar')
     return f
 
+@plot('17')
+def fractions_for_damage():
+    data=read('Additional/Retention/retention_by_spectrum.csv')
+    f=Figure('17',352)
+    for j,target in enumerate(tgt):
+        z=take(data,Target=target,goal=.95)
+        assert len(z)==2352
+        ax=Ax(f,'ab'[j],(82+502*j,39,393,249),(0,40),(-1,102),[0,5,10,15,20,25,30,35,40],[0,20,40,60,80,100],
+              'Retained cycle count (%)','Spectra meeting target (%)',yoff=56)
+        ax.line(5,0,5,100,GREY,1.4,(4,4))
+        for col,c,ls,m in [('f5',FIVE,DASH,'^'),('fD_2',LOG,(3,4),'s'),('f3',THREE,None,'o')]:
+            x,y=ecdf(z[col].values*100)
+            ax.trace(np.r_[0.,x,40.],np.r_[0.,y*100,100.],c,2.45,ls)
+            f.dot(*ax.xy(5,100*(z[col]<=.05).mean()),c,m,4.5,False,1.6)
+        ax.legend([('Fifth moment',FIVE,'^',DASH),('Peak / knee = 2',LOG,'s',(3,4)),('Third moment',THREE,'o',())],'br',cols=1,dy=-47,s=16.8)
+    return f
+
+
+
+
+@plot('S19')
+def member_ratios():
+    d=read('Additional/Mechanics/paired_torsion.csv')
+    f=Figure('S19',361)
+    x=d.X_c.values
+    for j,field in enumerate(['CB_DB_c','TC_CB_c']):
+        scale=[1,1000][j]
+        y=d[field].values*scale
+        limit=[.226,5.3][j]
+        yt=[[-.2,-.1,0,.1,.2],[-4,-2,0,2,4]][j]
+        ax=Ax(f,'ab'[j],(87+500*j,41,392,253),(-.33,.33),(-limit,limit),[-.3,-.2,-.1,0,.1,.2,.3],yt,
+              'Centered log moment ratio', ['Centered log damage ratio','Centered log damage ratio (× 10³)'][j],xzero=True,yzero=True,yoff=58)
+        for a,b in zip(x,y):f.dot(*ax.xy(a,b),'#B36943','o',1.36,False,.5)
+        k=(x@y)/(x@x)
+        ax.line(x.min(),x.min()*k,x.max(),x.max()*k,LOG,2.4)
+        ax.legend([('Station–record pair','#B36943','o'),('Linear fit',LOG,None,())],'ar')
+    return f
+
+@plot('S20')
+def paired_leaders():
+    d=read('Additional/GP/Output/gp_pairs.csv')
+    f=Figure('S20',667)
+    for i in range(4):
+        j=i%2
+        z=take(d,Target=tgt[j],Budget=(72 if i<2 else 108)).pivot(index=['Part','Draw'],columns='Metric',values='Delta')
+        assert len(z)==80
+        ticks=[-4,-1,-.25,-.05,0,.05,.25]
+        x=np.arcsinh(z.mean_WAPE.values/.05)
+        y=np.rint(z.leader_severe_fraction.values*47)
+        assert max(abs(y))<=11
+        ax=Ax(f,'abcd'[i],(80+j*501,42+(i//2)*330,402,228),(-5.35,3.12),(-12,12),np.arcsinh(np.array(ticks)/.05),[-10,-5,0,5,10],
+               'Change in WAPE for mean damage','Change in count (of 47)',xtxt=['−4','−1','−0.25','−0.05','0','0.05','0.25'],xzero=True,yzero=True,yoff=52)
+        for a,b in zip(x,y):f.dot(*ax.xy(a,b),tc[j],tm[j],3.7,True,1.35)
+        f.dot(*ax.xy(np.arcsinh(z.mean_WAPE.mean()/.05),y.mean()),INK,'s',4.4,False,1.2)
+        ax.legend([('Paired draw',tc[j],tm[j],None,True),('Mean',INK,'s')],'ar')
+    return f
+
 if __name__=='__main__':
     for n in sys.argv[1:] or sorted(PLOTS,key=lambda a:(a.startswith('S'),int(a.lstrip('S')))):build(n)
-

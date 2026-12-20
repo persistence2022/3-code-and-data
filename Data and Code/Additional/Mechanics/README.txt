@@ -1,0 +1,7 @@
+Paired torsional responses and family weights
+
+From this directory run python paired_torsion.py and python weight_comparisons.py. Existing CSV outputs are replaced. The first script accepts --out for another directory. It joins Derived/Spectra/AnalysisRows.csv to Results/SourceGroups/SourceGroups.csv by condition and pairs families on CaseID and StationIndex. Results/Validation/moment_predictions_Source17.csv gives the predictions. The second script also reads Results/Validation/block_results.csv.
+
+DB, CB and TC denote base-10 log damage for braces, horizontal members and columns. X is the logarithm of the fifth to third moment rate ratio divided by (1 N m) squared. L3 is the log third moment rate relative to its unit value. The suffix _c indicates subtraction of the mean over six realizations at a station and condition. For paired columns the first log damage minus the second gives the log damage ratio.
+
+Slope is the coefficient through the origin after centering. SD_X and SD_Y use the sample denominator. For the pooled slope, Lower and Upper give the 2.5th and 97.5th bootstrap percentiles. MinOmit and MaxOmit give the extremes after withholding one source group at a time. Both scripts draw 100,000 samples of 17 groups with replacement using NumPy seed 429736. In paired_weights.csv the model score minus the reference score uses fixed held-out predictions. The equal score averages three family WAPEs. The pooled score uses the sum of all absolute errors divided by the sum of all damage.

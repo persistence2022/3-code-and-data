@@ -1,4 +1,4 @@
-Figure,Role,Path_from_submission_root
+﻿Figure,Role,Path_from_submission_root
 1,Editable artwork,Figures/Figure_01.pptx
 1,Input,Data and Code/Results/Validation/ExampleCycles.csv
 1,Input,Data and Code/Diagnostics/Results/mean_example.csv
@@ -77,6 +77,9 @@ Figure,Role,Path_from_submission_root
 16,Plotted data,Figures/Figure_16_Source_Data/Analytical_cycles.csv
 16,Plotted data,Figures/Figure_16_Source_Data/Bending_channels.csv
 16,Input,Data and Code/Results/Shape/Predictions.csv
+17,Drawing script,Figures/Source/plots.py
+17,Vector renderer,Figures/Source/artwork.py
+17,Input,Data and Code/Additional/Retention/retention_by_spectrum.csv
 S1,Drawing script,Figures/Source/plots.py
 S1,Vector renderer,Figures/Source/artwork.py
 S1,Input,Data and Code/Results/AllocationReference/CommonAnchor/Summary/ConditionPairedEffects.csv
@@ -147,6 +150,12 @@ S17,Input,Data and Code/Results/Validation/family_weighting.csv
 S18,Drawing script,Figures/Source/plots.py
 S18,Vector renderer,Figures/Source/artwork.py
 S18,Input,Data and Code/Results/Validation/leading_conditions.csv
+S19,Drawing script,Figures/Source/plots.py
+S19,Vector renderer,Figures/Source/artwork.py
+S19,Input,Data and Code/Additional/Mechanics/paired_torsion.csv
+S20,Drawing script,Figures/Source/plots.py
+S20,Vector renderer,Figures/Source/artwork.py
+S20,Input,Data and Code/Additional/GP/Output/gp_pairs.csv
 GA,Editable artwork,Graphical_Abstract/Graphical_Abstract.pptx
 GA,Input,Data and Code/Diagnostics/Results/table6_recalculated.csv
 GA,Plotted data,Graphical_Abstract/sources/table6_recalculated.csv

@@ -179,3 +179,15 @@ models and paired error differences for the retained records. See
 Results/SourceGroups/SourceGroups.csv for group membership and wind speeds.
 The full refit differs from removing one group only when scoring fixed
 predictions in Table S37.
+
+Cycle selection, member responses and repeated designs (S22 to S24)
+
+Run these analyses separately from run_study. Starting in Data and Code, use
+
+    python Additional/Retention/retention.py
+    python Additional/Mechanics/paired_torsion.py
+    python Additional/Mechanics/weight_comparisons.py
+    python Additional/GP/score_gp.py --out Additional/GP/Output
+    python Additional/GP/joint.py
+
+These commands replace the derived tables. They use the supplied spectrum, channel and prediction files. To regenerate all 160 pairs of designs and refit the Gaussian processes in MATLAB, follow Additional/GP/README.txt.

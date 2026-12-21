@@ -1,6 +1,6 @@
 REPRODUCING THE FATIGUE ANALYSIS
 
-Choosing load descriptors and simulation designs for fatigue assessment of a lattice–tubular wind turbine tower
+Cycle retention and simulation allocation for fatigue assessment of a lattice–tubular wind turbine tower
 
 Project repository for peer review
 
@@ -180,7 +180,7 @@ Results/SourceGroups/SourceGroups.csv for group membership and wind speeds.
 The full refit differs from removing one group only when scoring fixed
 predictions in Table S37.
 
-Cycle selection, member responses and repeated designs (S22 to S24)
+Cycle selection, member responses and repeated designs (S22 to S25)
 
 Run these analyses separately from run_study. Starting in Data and Code, use
 
@@ -189,5 +189,8 @@ Run these analyses separately from run_study. Starting in Data and Code, use
     python Additional/Mechanics/weight_comparisons.py
     python Additional/GP/score_gp.py --out Additional/GP/Output
     python Additional/GP/joint.py
+    python Additional/Decisions/decisions.py
 
 These commands replace the derived tables. They use the supplied spectrum, channel and prediction files. To regenerate all 160 pairs of designs and refit the Gaussian processes in MATLAB, follow Additional/GP/README.txt.
+
+Additional/Decisions/README.txt describes the operating regimes, the reference damage for each error measure and the paired comparisons. The last command computes Tables S54 and S55, the intermediate family weighting in Section 4.3 and the correlations between paired member responses. Use the supplied predictions or regenerate them before running the command.

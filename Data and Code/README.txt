@@ -41,7 +41,7 @@ Exercise the six environmental baselines in the first fold, the first set of spe
 
     run_study('cycle', 'python')
 
-Compute the disjoint contributions of the largest and remaining cycles at 1%, 5% and 10% of the equivalent count. Fit the 14 regressions for the partial-moment comparison under two condition partitions and a separate partition by speed. Compute paired contrasts, predictor ranges and the intercept decomposition. Independently integrate the ranges in ascending order and reconstruct all predictions by singular value decomposition or the unit-slope relation. Fit six additional regressions with separate intercepts for each design load case (DLC). Independently reconstruct their predictions after subtracting the group means estimated in each training fold. This mode reproduces panels (g) to (i) of Fig. 6, Figs. S11 to S13, Tables S27 to S33 and S35, and Eqs. (S21) to (S23) and (S25). The joint regression tests how much each of the large-cycle share and the fifth moment adds to the other. It includes the analysis of local slopes described below.
+Compute the disjoint contributions of the largest and remaining cycles at 1%, 5% and 10% of the equivalent count. Fit the 14 regressions for the partial-moment comparison under two condition partitions and a separate partition by speed. Compute paired contrasts, predictor ranges and the intercept decomposition. Independently integrate the ranges in ascending order and reconstruct all predictions by singular value decomposition or the unit-slope relation. Fit six additional regressions with separate intercepts for each design load case (DLC). Independently reconstruct their predictions after subtracting the group means estimated in each training fold. This mode reproduces panels (g) to (i) of Fig. 7, Figs. S11 to S13, Tables S27 to S33 and S35, and Eqs. (S21) to (S23) and (S25). The joint regression tests how much each of the large-cycle share and the fifth moment adds to the other. It includes the analysis of local slopes described below.
 
     run_study('range', 'python')
 
@@ -193,4 +193,24 @@ Run these analyses separately from run_study. Starting in Data and Code, use
 
 These commands replace the derived tables. They use the supplied spectrum, channel and prediction files. To regenerate all 160 pairs of designs and refit the Gaussian processes in MATLAB, follow Additional/GP/README.txt.
 
-Additional/Decisions/README.txt describes the operating regimes, the reference damage for each error measure and the paired comparisons. The last command computes Tables S54 and S55, the intermediate family weighting in Section 4.3 and the correlations between paired member responses. Use the supplied predictions or regenerate them before running the command.
+Additional/Decisions/README.txt describes the operating regimes, the reference damage for each error measure and the paired comparisons. The last command computes Tables S54 and S55, the intermediate weighting of member families and the correlations between paired member responses. Use the supplied predictions or regenerate them before running the command.
+
+Station requirements and stress paths (S26 and S27)
+
+    python -B Additional/Extensions/mechanics.py --out ../spectrum_results
+
+The script counts cycles from the original moment histories, keeps signed cycle
+means, and calculates station maxima, the two-cycle example and controlled
+changes in mean stress. See Additional/Extensions/README.txt for parameter
+definitions, optional spectrum-level tables and the paired allocation analysis.
+
+Paired predictors and training responses (Table 7 and S28)
+
+    python -B Additional/Extensions/paired_allocation.py --out ../paired_results
+    python -B Additional/MeanGP/score_meangp.py --out Additional/MeanGP/Output
+
+The first command rebuilds the interpolators and scores the supplied channel
+predictions. The second replaces five score tables using both sets of GP
+predictions. To regenerate the 16,800 torsion fits for the logarithm of the
+arithmetic mean, follow Additional/MeanGP/README.txt. Use the same folds and
+selected runs in Additional/GP/Output for both fits.

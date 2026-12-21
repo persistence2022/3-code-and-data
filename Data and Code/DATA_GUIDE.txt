@@ -115,18 +115,19 @@ Main figures
 The source index is ../Figures/Source/Figure_sources.csv. See FIGURE_GUIDE.txt for drawing instructions. The native PowerPoint drawings are part of the manuscript materials.
 1: Study workflow and structural schematic. Raw load histories and Derived/Spectra establish the example history, cycles and channel responses. The editable master is ../Figures/Figure_01.pptx. The displayed data and authoring sources are in ../Figures/Figure_01_Source_Data/. The evaluation branches use moment_benchmarks.csv, family_weighting.csv, leading_conditions.csv and block_results.csv in Results/Validation.
 2-3: Derived/Spectra/AnalysisRows.csv, SpectrumDescriptors.csv and the distribution summaries define conditions, durations, damage variability and spectrum descriptors.
-4: Results/SpectrumDetails/ModelMetrics.csv and PairedEffects_Summary.csv contain the linear spectrum models. Derived/SpectrumReference retains their coefficients, predictions and selection records.
-5: Results/Spectrum/ModelMetrics.csv, PairedEffects_Summary.csv and CapacityDiagnostics_Summary.csv give the nonlinear controls.
-6: Results/Mechanical supplies the moment-reference predictions, errors and paired contrasts in panels (a) to (f). Results/CycleContributions/Contrasts.csv supplies panels (g) to (i). Results/Validation/fifth_rate_levels.csv adds the one-slope R5 model to (a), (b), (d) and (e), using the same 2,000 condition resamples as the nine other regressions.
-7: Results/SpectrumDetails supplies centered rows, partial associations and signed covariance shares.
-8, 9 and 11: The editable source of Fig. 8 is ../Figures/Figure_08.pptx. Derived/AllocationReference/CommonAnchor records the selected simulations and fold assignments. Results/AllocationReference/CommonAnchor/Summary reports the overall results and the results by DLC.
-10: ../Figures/Source/plots.py generates Figures 10 and S9. Results/Allocation contains covariance-aware paired allocation contrasts and their condition-bootstrap intervals.
-12: Results/RepresentationDetails/{OriginalAllocation,CommonAnchorAllocation} gives the gains for each error measure, the shares of damage and the paired intervals.
-13: Derived/Spectra/AnalysisRows.csv supplies full-record damage for the heat maps and ranks. Results/RepresentationDetails/RankStructure gives the cutoff gaps and frequencies of leading sets. Under summaries, DesignStatistics/TrainingRanks.csv records the rankings based on the training folds (Section S5).
-14: Results/Shape separates amplitude and profile errors for seven models, including the two predictions that use a known amplitude.
-15: Results/External reports the effects of allocation on the three tower-base DELs onshore and offshore.
-16: Equation (16) specifies the analytical cycle example. Results/Shape/Predictions.csv provides the held-out bending predictions for case DLC12|a0|u10|s1 in partition 1, fold 2. The source is ../Figures/Figure_16.pptx and both data tables are in ../Figures/Figure_16_Source_Data/.
-The graphical abstract uses the supplied turbine illustration, cycle shares, matched budgets, grouped contrasts and a leading-channel example. See ../Graphical_Abstract/sources/ and ../Figures/Source/Figure_sources.csv.
+4: Additional/Retention/retention_by_spectrum.csv gives count fractions. The last two panels group the spectra by CaseID and component.
+5: Results/SpectrumDetails/ModelMetrics.csv and PairedEffects_Summary.csv contain the linear spectrum models. Derived/SpectrumReference retains their coefficients, predictions and selection records.
+6: Results/Spectrum/ModelMetrics.csv, PairedEffects_Summary.csv and CapacityDiagnostics_Summary.csv give the nonlinear controls.
+7: Results/Mechanical supplies the moment-reference predictions, errors and paired contrasts in panels (a) to (f). Results/CycleContributions/Contrasts.csv supplies panels (g) to (i). Results/Validation/fifth_rate_levels.csv adds the one-slope R5 model to (a), (b), (d) and (e), using the same 2,000 condition resamples as the nine other regressions.
+8: Results/SpectrumDetails supplies centered rows, partial associations and signed covariance shares.
+9, 10 and 12: The editable source of Fig. 9 is ../Figures/Figure_09.pptx. Derived/AllocationReference/CommonAnchor records the selected simulations and fold assignments. Results/AllocationReference/CommonAnchor/Summary reports the overall results and the results by DLC.
+11: ../Figures/Source/plots.py generates Figures 11 and S9. Results/Allocation contains covariance-aware paired allocation contrasts and their condition-bootstrap intervals.
+13: Results/RepresentationDetails/{OriginalAllocation,CommonAnchorAllocation} gives the gains for each error measure, the shares of damage and the paired intervals.
+14: Derived/Spectra/AnalysisRows.csv supplies full-record damage for the heat maps and ranks. Results/RepresentationDetails/RankStructure gives the cutoff gaps and frequencies of leading sets. Under summaries, DesignStatistics/TrainingRanks.csv records the rankings based on the training folds (Section S5).
+15: Results/Shape separates amplitude and profile errors for seven models, including the two predictions that use a known amplitude.
+16: Results/External reports the effects of allocation on the three tower-base DELs onshore and offshore.
+17: Equation (16) specifies the analytical cycle example. Results/Shape/Predictions.csv provides the held-out bending predictions for case DLC12|a0|u10|s1 in partition 1, fold 2. The source is ../Figures/Figure_17.pptx and both data tables are in ../Figures/Figure_17_Source_Data/.
+The graphical abstract uses the turbine illustration, count thresholds, the paired allocation designs and the predicted bending damage profile. See ../Graphical_Abstract/sources/ and ../Figures/Source/Figure_sources.csv.
 
 Supplementary figures
 S1: Results/AllocationReference/CommonAnchor/Summary/ConditionPairedEffects.csv and the Support.csv files give prediction errors and distances to the nearest training condition.
@@ -180,7 +181,7 @@ The six slope specifications in SharePredictions.csv use the same folds. RD fixe
 The joint regression R35H adds the logarithm of the share of the third moment carried by the largest 5% of cycles to R35. The same regression can be written with log J3, log Rw and the log share. Rw is the square root of the ratio J5/J3. JointCoefficients.csv uses these coordinates. JointPredictions.csv contains predictions of log damage. JointEffects.csv reports the differences from R35 and R3Share (R3H) for Table S35. All three files are in Results/CycleContributions.
 
 Paired sampling and response rankings
-Code/AllocationReference/summarize_design.py calculates the design contrasts from the channel predictions for Tables S38 and S12 to S15 and Figures 9, 11, 12, 13, S3, S4 and S5. In MATLAB, run_study('summaries', 'python') uses the supplied predictions. The allocation_reference mode uses new predictions. To run the summary directly, use python -B Code/AllocationReference/summarize_design.py --output ../design_results from Data and Code with a new output directory. Add --predictions followed by the path to AllocationReference from a completed allocation_reference run to use those fits.
+Code/AllocationReference/summarize_design.py calculates the design contrasts from the channel predictions for Tables S38 and S12 to S15 and Figures 10, 12, 13, 14, S3, S4 and S5. In MATLAB, run_study('summaries', 'python') uses the supplied predictions. The allocation_reference mode uses new predictions. To run the summary directly, use python -B Code/AllocationReference/summarize_design.py --output ../design_results from Data and Code with a new output directory. Add --predictions followed by the path to AllocationReference from a completed allocation_reference run to use those fits.
 ChannelRanks.csv contains rankings from calculated damage. TrainOnlyConstantMemberRank denotes the fixed ordering of response channels by mean training damage within a load component. TrainingRanks.csv contains the predictions obtained by ranking the arithmetic mean damage at each channel in the relevant outer training fold. For each design comparison, Conditions.csv gives the mean error terms across the six simulations at each condition. Errors.csv pools these terms across conditions. PairedDifferences.csv subtracts the replication error from the coverage error. For recall and regret it applies the same subtraction to the scores. Contributions.csv separates the effect of each DLC on the reduction in logMSE and WAPE. Gains.csv reports the relative gains and their difference in the order of Eq. (15). These five file names carry the prefix CommonAnchor_ or Original_. The 2,500 resamples in Code/Allocation/shared keep all realizations, channels, paired allocations and predictors of a condition together. Columns are resamples and rows follow Bootstrap_Conditions.csv. Bootstrap_Groups.csv selects the weights by load component, partition and budget.
 
 Sensitivity to groups of source records
@@ -191,7 +192,7 @@ For Table 6 and Table S39 the source groups enter the fitting design. In Results
 Two checks distinguish models with similar names. RD5 fixes the log J5 slope at one. R5 estimates it. The suffix H adds log10(Upper05/P3), where Upper05 is the contribution to P3 from the largest 5% of cycles in CycleContributions.csv. In moment_predictions files, named R columns are predicted base-10 logarithms of damage over the full record. In moment_blocks.csv the unit is the condition, speed or source group for the corresponding paired comparison. Each contrast subtracts the error of the model in the versus column.
 
 Derived comparisons
-Code/Shape/assessment_tables.py computes the primary paired results for Table S38, the ranking summaries for Figure 13 and the spatial contrasts for Figure 14. The summaries and allocation_reference modes generate these tables in AssessmentTables. The full mode recalculates the spatial contrasts from the new predictions. The common within-condition sum of squares cancels when comparing the same environmental model under the two training designs on identical test observations. Thus the difference in squared logRMSE equals the difference in the squared errors of the condition means, averaged over test conditions.
+Code/Shape/assessment_tables.py computes the primary paired results for Table S38, the ranking summaries for Figure 14 and the spatial contrasts for Figure 15. The summaries and allocation_reference modes generate these tables in AssessmentTables. The full mode recalculates the spatial contrasts from the new predictions. The common within-condition sum of squares cancels when comparing the same environmental model under the two training designs on identical test observations. Thus the difference in squared logRMSE equals the difference in the squared errors of the condition means, averaged over test conditions.
 
 Scientific result conventions
 Predictions.csv.gz files under Results/AllocationReference contain losslessly compressed CSV tables. The reference routines expand these into the output directory. Original and CommonAnchor denote designs without and with matching of the two low-wind conditions. The partitions are different splits of the same conditions. Results are reported separately for each partition.
@@ -207,8 +208,18 @@ S19. Diagnostics/diagnostics.py checks the eight regressions and the training-on
 S20. The same script computes the gain scale, overlap and directional errors. Table S48 uses gain_scale_sensitivity.csv.
 S21. Additional/grouped_means.py uses the grouped folds, archived schedules and 800 new allocation pairs. Table S49 uses grouped_means.csv. See README.txt for all commands.
 
-S22. Additional/Retention/retention_by_spectrum.csv supplies Fig. 17. Table S50 uses retention_summary.csv.
+S22. Additional/Retention/retention_by_spectrum.csv supplies Fig. 4. Table S50 uses retention_summary.csv.
 S23. Additional/Mechanics/paired_torsion.csv supplies Fig. S19. Table S51 uses slope_summary.csv. The files family_scores.csv and paired_weights.csv give the family scores and paired contrasts in Section 4.3.
 S24. Additional/GP/Output contains test groups, training cases, predictions, paired scores, distribution summaries and joint outcomes. Fig. S20 uses gp_pairs.csv. Tables S52 and S53 use gp_summary.csv and joint_scores.csv.
 
 S25. Table S54 uses Additional/Decisions/groups.csv. For each load component, the production and fault contributions share the individual-run damage denominator over 47 conditions. The four 20 m/s fault cases form a subset of the 20 fault conditions. The 20 additional partition means are in partition_means.csv. Table S55 uses the count rows of sensitivity.csv for torsion at 108 runs. Here the reference at a channel is the arithmetic mean across six realizations. The two error measures and leading-channel shortfalls can be traced to pair_scores.csv. The comparisons in Sections 4.3 and 5.1 also use family_weights.csv and correlations.csv in the same directory.
+
+S26 and Fig. 4. Additional/Extensions/retention.csv aggregates count fractions.
+largest_fraction_by_run.csv gives the station maxima by simulation.
+S27. Additional/Extensions/two_cycle.csv, fixed_peak_summary.csv and
+scale_path_summary.csv describe the selection of cycles before and after
+mean-stress correction. frozen_f3_summary.csv uses a cubic selection.
+S28 and Table 7. Additional/Extensions/paired_summary.csv lists G, M, A and
+the GP trained on mean log damage. gp_group_influence.csv reports the
+leave-one-group-out scores at fixed predictions. Additional/MeanGP/Output
+provides paired scores and predictions for the alternative training response.

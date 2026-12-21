@@ -54,12 +54,12 @@ BUD='Simulations / partition'
 def place_legend(a,items,**kw):
 
     loc={
-        '04':dict(a='tr',b='tr',d='br',e='br'),
-        '05':dict(a='tr',b='tr',c='tr',d='tr',e='tl'),
-        '06':dict(a='tr',b='tr',c='tl',d='tr',e='tr',f='tl'),
-        '07':dict.fromkeys('abcd','br'),
-        '12':dict.fromkeys('abcd','tr'),
-        '14':dict.fromkeys('cd','bl'),
+        '05':dict(a='tr',b='tr',d='br',e='br'),
+        '06':dict(a='tr',b='tr',c='tr',d='tr',e='tl'),
+        '07':dict(a='tr',b='tr',c='tl',d='tr',e='tr',f='tl'),
+        '08':dict.fromkeys('abcd','br'),
+        '13':dict.fromkeys('abcd','tr'),
+        '15':dict.fromkeys('cd','bl'),
         'S5':dict.fromkeys('abcd','bm'),
         'S7':dict.fromkeys('abcd','br'),
         'S8':dict.fromkeys('cd','tr'),
@@ -127,11 +127,11 @@ def spectra():
 
 def parts4(d,tab):
     return [one(d,Model=m).RMSE for m in tab]
-@plot('04')
+@plot('05')
 def addition():
     d=read('SpectrumDetails/ModelMetrics.csv')
     p=take(read('SpectrumDetails/PairedEffects_Summary.csv'),Scale='PeakToPeak',Contrast='A2_3-A1')
-    f=Figure('04',806)
+    f=Figure('05',806)
     for j,t in enumerate(tgt):
         ax=Ax(f,'ab'[j],(86+497*j,40,394,178),(-.30,3.3),(.025,.26) if j==0 else (.025,.17),seq(4),np.arange(.05,.26 if not j else .16,.05),None,LR,xtxt=alab,yoff=65)
         for i in range(2):
@@ -157,12 +157,12 @@ def addition():
             z=one(p,Target=t,Partition=q+1,Stratum='All')
             ax.vci(i*2+q,z.DeltaRMSE,z.DeltaLow95,z.DeltaHigh95,tc[i],pm[q],4.8,5,2,q==0)
     return f
-@plot('05')
+@plot('06')
 def flexibility():
     d=read('Spectrum/ModelMetrics.csv')
     p=take(read('Spectrum/PairedEffects_Summary.csv'),BaseModel=models[1])
     meta=read('Spectrum/AllFitMetadata.csv')
-    f=Figure('05',1026)
+    f=Figure('06',1026)
     for i in range(4):
         j,u=divmod(i,2);t=tgt[u];scale=scales[j]
         a=Ax(f,'abcd'[i],(87+496*u,39+219*j,394,147),(-.35,4.35),(0,.40),seq(5),np.arange(0,.41,.1),None,'logRMSE (decades)',xtxt=[s[:2]for s in models],yoff=55,sylab=17.3)
@@ -187,7 +187,7 @@ def flexibility():
         x=114+496*q;y=751
         f.panel('gh'[q],x-18,y-23)
         arr=np.array([[100*one(p,Target=t,Scale=s,Partition=pt,StratumValue=n,NewModel=models[3+q]).RelativeGain for n in dl]for s,t,pt in series])
-        heat(f,x,y,371,177,arr,shade,15.7)
+        heat(f,x,y,371,177,arr,shade,16.5,pattern='{:.1f}')
         for i,lab in enumerate(labs):f.text(x-8,y+(i+.5)*177/8,lab,15.8,a='r')
         for i,l in enumerate(dlab):f.text(x+(i+.5)*371/5,y+194,l,17)
         f.text(x+185.5,y+215,'DLC',18)
@@ -197,17 +197,18 @@ def flexibility():
     return f
 
 
-@plot('06')
+@plot('07')
 def calibrate():
     d=pd.concat([read('Mechanical/Figure_H1_Strong_References_Data.csv'),read('Validation/fifth_rate_levels.csv')],ignore_index=True)
     e=take(read('Mechanical/Paired_Effects_All_Strata.csv'),Stratum='All',NewModel='J3J5_FreeSlope_DLC')
     methods=['J3_FixedSlope_Global','J3_FixedSlope_DLC','J3_FreeSlope_DLC','J5_FreeSlope_DLC','J3J5_FreeSlope_DLC']+[models[j] for j in [0,2,1,3,4]]
     labs=['R0','RD','R3','R5','R35','L1','L2','C1','C2','C3']
-    f=Figure('06',875)
+    f=Figure('07',875)
     for h,t in enumerate(tgt):
         y=42+h*302
         for i,m in enumerate(['LogRMSE','DamageWAPE']):
             a=Ax(f,'abcdef'[h*3+i],(72+i*315,y,256,216),(-.55,9.55),(0,1 if not i else .68),seq(10),np.arange(0,1.05 if not i else .61,.2),None,LR if not i else 'WAPE',xtxt=labs,yoff=52,sx=15.25)
+            for divider in (4.5,6.5):a.line(divider,0,divider,.56 if i else .84,'#99A9B4',1.35,(4,4))
             for j,name in enumerate(methods):
                 for q in range(2):
                     o=one(d,Model=name,Target=t,Partition=q+1)
@@ -235,12 +236,12 @@ def calibrate():
     a.legend(prleg,'ar')
 
     return f
-@plot('07')
+@plot('08')
 def residuals():
     df=take(read('SpectrumDetails/WithinConditionCenteredRows.csv'),Scale=scales[0])
     assoc=take(read('SpectrumDetails/WithinConditionPartialAssociation.csv'),Scale=scales[0],Order=3)
     cov=take(read('SpectrumDetails/LogMomentVarianceDecomposition.csv'),Scale=scales[0],Member='All')
-    f=Figure('07',839)
+    f=Figure('08',839)
     for i,t in enumerate(tgt):
         a=Ax(f,'ab'[i],(81+499*i,41,397,195),(-.4,.3) if not i else (-.3,.3),(-.72,.43) if not i else (-.4,.35),np.arange(-.4 if not i else -.3,.31,.1),np.arange(-.6,.41,.2) if not i else np.arange(-.4,.31,.1),['Residual log',sub(10),' ',var('P'),sub(3),' (decades)'],'Log damage rate residual (decades)',yoff=60,sylab=17.1,gy=False)
         z=take(df,Target=t)
@@ -296,11 +297,11 @@ def spread(y,sep):
         off=acceptable[0] if acceptable else (i%5)-2
         pts.append((off,v))
     return pts
-@plot('09')
+@plot('10')
 def sampling():
     d=take(ref(),Scope='All')
     chk=ref(file='PrimaryIndependentGP_Summary')
-    f=Figure('09',643)
+    f=Figure('10',643)
     for i,(t,bu) in enumerate(settings):
         v=take(d,Target=t,Budget=bu)
         limits=[(-.327,.083),(-.211,.068),(-.274,.17),(-.24,.085)][i]
@@ -339,16 +340,16 @@ def GP_uncertainty(n,metric):
                 a.hci(r.MeanDelta,4-j+.115-.23*q,r.FixedFitLo,r.FixedFitHi,pc[q],pm[q],4.6,3.6,1.75)
         place_legend(a,[('Partition 1',P1,'o'),('Partition 2',P2,'s')])
     return f
-@plot('10')
+@plot('11')
 def covariance_log():
-    return GP_uncertainty('10','LogRMSE')
+    return GP_uncertainty('11','LogRMSE')
 @plot('S9')
 def covariance_wape():
     return GP_uncertainty('S9','WAPE')
-@plot('11')
+@plot('12')
 def strata():
     d=ref()
-    f=Figure('11',654)
+    f=Figure('12',654)
     arrs=[]
     for t,bu in settings:
         v=take(d,Target=t,Budget=bu)
@@ -368,10 +369,10 @@ def strata():
     f.text(197,614,'Favors coverage',16.7,'r',POS,'r')
     f.text(802,614,'Favors replication',16.7,'r',NEG,'l')
     return f
-@plot('12')
+@plot('13')
 def matched():
     data=[take(representation(q,'Primary_ConditionBootstrap'),Scope='ArchiveCase',Scale='Damage',Method=methodsGP[0]) for q in (0,1)]
-    f=Figure('12',668)
+    f=Figure('13',668)
     for i,(t,bu) in enumerate(settings):
         limits=[(-4,72),(-5,59),(-48,86),(-15,84)][i]
         step=10 if i<2 else 20
@@ -389,12 +390,12 @@ def matched():
     return f
 
 
-@plot('13')
+@plot('14')
 def ranking():
     d=read('Derived/Spectra/AnalysisRows.csv')
     r=read('RepresentationDetails/RankStructure/CaseRankStructure.csv')
     z=read('RepresentationDetails/RankStructure/TrueTopKSetFrequency.csv')
-    f=Figure('13',1034)
+    f=Figure('14',1034)
     colors=['#16577F','#74416E']
     for i in range(4):
         j=i%2
@@ -465,11 +466,11 @@ def ranking():
     return f
 
 
-@plot('14')
+@plot('15')
 def profile():
     d=read('Shape/EndpointMetrics.csv')
     u=take(read('Shape/ConditionBootstrap.csv'),Reference='LowRankGP')
-    f=Figure('14',898)
+    f=Figure('15',898)
     parts=['Partition1','Partition2','Partition3']
     models=['IndependentLocationGP','LowRankGP','Rank1GP','GlobalShapeScalarGP','DLCShapeScalarGP']
     for j,t in enumerate(tgt):
@@ -528,11 +529,11 @@ extcols=[HOMO,POP,FIN];extmarks=['o','s','^'];extnames=['Homo','Pop-diag','Fin-3
 extleg=list(zip(extnames,extcols,extmarks))
 external=['TwrBsMyt','TwrBsMxt','TwrBsMzt']
 scenarios=['ONSHORE','OFFSHORE']
-@plot('15')
+@plot('16')
 def external_load():
     d=take(read('External/Paired_Effects_All.csv'),Family='CoverageVsReplication',Endpoint='LogRMSE')
     assert len(d)==72
-    f=Figure('15',636)
+    f=Figure('16',636)
     lims=[(-1.5,36),(-7,24),(-32,27),(-20,25),(-14,14),(-5,35)]
     ticks=[[0,10,20,30],[-5,0,5,10,15,20],[-30,-20,-10,0,10,20],[-20,-10,0,10,20],[-10,-5,0,5,10],[0,10,20,30]]
     for i,(scn,t) in enumerate(itertools.product(scenarios,external)):
@@ -1146,21 +1147,26 @@ def magnitude_at_leader():
         ax.legend([(part,c,m) for part,c,m in zip(pa,pc,pm)],'ar')
     return f
 
-@plot('17')
+@plot('04')
 def fractions_for_damage():
     data=read('Additional/Retention/retention_by_spectrum.csv')
-    f=Figure('17',352)
-    for j,target in enumerate(tgt):
+    f=Figure('04',660)
+    for j,target in enumerate(list(tgt)*2):
         z=take(data,Target=target,goal=.95)
         assert len(z)==2352
-        ax=Ax(f,'ab'[j],(82+502*j,39,393,249),(0,40),(-1,102),[0,5,10,15,20,25,30,35,40],[0,20,40,60,80,100],
-              'Retained cycle count (%)','Spectra meeting target (%)',yoff=56)
-        ax.line(5,0,5,100,GREY,1.4,(4,4))
+        if j>=2:
+            assert z.groupby('CaseID').size().eq(7).all()
+            z=z.groupby('CaseID')[['f5','fD_2','f3']].max()
+            assert len(z)==336
+        mark=5 if j<2 else 10
+        ax=Ax(f,'abcd'[j],(82+502*(j%2),39+325*(j//2),393,231),(0,40),(-1,102),[0,5,10,15,20,25,30,35,40],[0,20,40,60,80,100],
+              'Retained cycle count (%)','Spectra meeting target (%)' if j<2 else 'Runs meeting target (%)',yoff=56)
+        ax.line(mark,0,mark,100,GREY,1.4,(4,4))
         for col,c,ls,m in [('f5',FIVE,DASH,'^'),('fD_2',LOG,(3,4),'s'),('f3',THREE,None,'o')]:
             x,y=ecdf(z[col].values*100)
             ax.trace(np.r_[0.,x,40.],np.r_[0.,y*100,100.],c,2.45,ls)
-            f.dot(*ax.xy(5,100*(z[col]<=.05).mean()),c,m,4.5,False,1.6)
-        ax.legend([('Fifth moment',FIVE,'^',DASH),('Peak / knee = 2',LOG,'s',(3,4)),('Third moment',THREE,'o',())],'br',cols=1,dy=-47,s=16.8)
+            f.dot(*ax.xy(mark,100*(z[col]<=mark/100).mean()),c,m,4.5,False,1.6)
+        ax.legend([('Fifth moment',FIVE,'^',DASH),('Peak / knee = 2',LOG,'s',(3,4)),('Third moment',THREE,'o',())],'br',cols=1,dy=-47,s=16.5)
     return f
 
 
